@@ -43,4 +43,20 @@ public class CustomerServiceimpl implements CustomerService {
     public CustomerDTO searchById(Integer id) {
         return new ModelMapper().map(repository.findById(id),CustomerDTO.class);
     }
+
+    public List<CustomerDTO> findByname(String name){
+        List<CustomerEntity> byname = repository.findByname(name);
+        ArrayList<CustomerDTO> dtoArrayList = new ArrayList<>();
+        byname.forEach(customerEntity ->
+                dtoArrayList.add(new ModelMapper().map(customerEntity,CustomerDTO.class)));
+        return dtoArrayList;
+    }
+
+    public List<CustomerDTO> findByaddress(String addrress){
+        List<CustomerEntity> entityList = repository.findByaddress(addrress);
+        ArrayList<CustomerDTO> dtoArrayList = new ArrayList<>();
+        entityList.forEach(customerEntity ->
+                dtoArrayList.add(new ModelMapper().map(customerEntity,CustomerDTO.class)));
+        return dtoArrayList;
+    }
 }

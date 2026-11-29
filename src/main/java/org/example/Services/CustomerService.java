@@ -9,5 +9,7 @@ public interface CustomerService {
     List<CustomerDTO> getAllCustomer();
     boolean deleteById(Integer id);
     CustomerDTO searchById(Integer id);
+    public List<CustomerDTO> findByname(String name);
+    public List<CustomerDTO> findByaddress(String address);
 
 }
