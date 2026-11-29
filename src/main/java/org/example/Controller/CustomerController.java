@@ -38,4 +38,16 @@ public class CustomerController {
     public CustomerDTO searchById(@PathVariable Integer id){
         return service.searchById(id);
     }
+
+    @GetMapping("/findByName/{name}")
+    public List<CustomerDTO> findByname(String name){
+        List<CustomerDTO> byname = service.findByname(name);
+        return byname;
+    }
+
+    @GetMapping("/findByAddress/{address}")
+    public List<CustomerDTO> findByaddress(String address){
+        List<CustomerDTO> byaddress = service.findByaddress(address);
+        return byaddress;
+    }
 }
